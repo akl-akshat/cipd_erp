@@ -3,16 +3,24 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { withRole } from '@/lib/middleware';
 
-// GET /api/admin/skills — list all skills
-// POST /api/admin/skills — create a new skill
+// GET  /api/admin/skills?category_id=xxx  — list skills (optionally filtered by category)
+// POST /api/admin/skills                  — create a new skill
 async function handler(req) {
   if (req.method === 'GET') {
     try {
-      const { data, error } = await supabaseAdmin
+      const { searchParams } = new URL(req.url);
+      const categoryId = searchParams.get('category_id');
+
+      let query = supabaseAdmin
         .from('skills')
-        .select('id, name')
+        .select('id, name, details, category_id, categories(id, name, course_id)')
         .order('name');
+
+      if (categoryId) query = query.eq('category_id', categoryId);
+
+      const { data, error } = await query;
       if (error) throw error;
+
       return NextResponse.json({ skills: data || [] });
     } catch (err) {
       console.error('Skills GET error:', err);
@@ -22,15 +30,19 @@ async function handler(req) {
 
   if (req.method === 'POST') {
     try {
-      const { name } = await req.json();
+      const { name, category_id, details } = await req.json();
       if (!name?.trim()) {
         return NextResponse.json({ error: 'Skill name is required' }, { status: 400 });
       }
 
       const { data, error } = await supabaseAdmin
         .from('skills')
-        .insert({ name: name.trim() })
-        .select()
+        .insert({
+          name: name.trim(),
+          category_id: category_id || null,
+          details: details?.trim() || null,
+        })
+        .select('id, name, details, category_id')
         .single();
 
       if (error) {
