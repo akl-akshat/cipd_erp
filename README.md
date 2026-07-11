@@ -2,6 +2,11 @@
 > **Centre for Intelligent Product Development (CiPD)**  
 > Academic ERP + LMS for IIIT Delhi's iPD CP (Industry Professional Development Capstone Programme)
 
+> [!NOTE]
+> **Team project** developed at IIIT Delhi by 4 contributors — original repository at [priyanshuuuuuuuuu/cipd_erp](https://github.com/priyanshuuuuuuuuu/cipd_erp).
+>
+> **My contributions (Akshat Lakhera):** gamified feedback & points system, leaderboard (API + UI), admin feedback analytics dashboard with privacy controls, student feedback page & UX, feedback auto-rollout and reminder cron jobs, feedback APIs & email templates. Verify with `git log --author="Akshat"`.
+
 ---
 
 ## 1. What Kind of System Is This?
